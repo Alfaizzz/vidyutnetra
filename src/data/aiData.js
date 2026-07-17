@@ -1,0 +1,122 @@
+// AI Engine Data - Jistoka VidyutNetra
+
+export const aiModules = [
+  {
+    id: 'aje-tde',
+    code: 'AJE-TDE',
+    name: 'Theft Detection Engine',
+    description: 'Real-time energy theft detection using ensemble ML models with sub-3m AimLocate accuracy.',
+    accuracy: 98.7,
+    status: 'Active',
+    icon: 'Shield',
+    color: '#EF4444',
+  },
+  {
+    id: 'aje-pma',
+    code: 'AJE-PMA',
+    name: 'Predictive Maintenance Analyzer',
+    description: 'Predicts asset failures before they occur using vibration, temperature, and load data.',
+    accuracy: 96.2,
+    status: 'Active',
+    icon: 'Wrench',
+    color: '#F59E0B',
+  },
+  {
+    id: 'aje-lfa',
+    code: 'AJE-LFA',
+    name: 'Load Forecasting Agent',
+    description: 'LSTM-based demand forecasting for optimal grid planning and load management.',
+    accuracy: 94.5,
+    status: 'Active',
+    icon: 'TrendingUp',
+    color: '#3B82F6',
+  },
+  {
+    id: 'aje-goa',
+    code: 'AJE-GOA',
+    name: 'Grid Optimization Agent',
+    description: 'Optimizes power flow, reduces losses, and improves voltage profiles across the grid.',
+    accuracy: 91.3,
+    status: 'Active',
+    icon: 'Cpu',
+    color: '#10B981',
+  },
+  {
+    id: 'aje-faa',
+    code: 'AJE-FAA',
+    name: 'Fraud Analytics Agent',
+    description: 'Advanced pattern recognition for billing fraud, meter manipulation, and revenue leakage.',
+    accuracy: 97.1,
+    status: 'Active',
+    icon: 'Search',
+    color: '#8B5CF6',
+  },
+  {
+    id: 'satellite',
+    code: 'SAT-IA',
+    name: 'Satellite Image Analysis',
+    description: 'Processes satellite imagery to detect unauthorized connections and infrastructure changes.',
+    accuracy: 93.8,
+    status: 'Active',
+    icon: 'Satellite',
+    color: '#06B6D4',
+  },
+  {
+    id: 'drone',
+    code: 'DRN-AI',
+    name: 'Drone Inspection AI',
+    description: 'Autonomous drone-based visual inspection for physical tampering and infrastructure damage.',
+    accuracy: 95.2,
+    status: 'Active',
+    icon: 'Plane',
+    color: '#EC4899',
+  },
+  {
+    id: 'nlp',
+    code: 'NLP-RG',
+    name: 'NLP Report Generation',
+    description: 'Generates human-readable reports, summaries, and regulatory compliance documents.',
+    accuracy: 92.7,
+    status: 'Active',
+    icon: 'FileText',
+    color: '#6366F1',
+  },
+];
+
+export const modelPerformanceTrend = [
+  { month: 'Jan', 'AJE-TDE': 96.1, 'AJE-PMA': 93.8, 'AJE-LFA': 91.2, 'AJE-GOA': 88.5 },
+  { month: 'Feb', 'AJE-TDE': 96.8, 'AJE-PMA': 94.3, 'AJE-LFA': 92.0, 'AJE-GOA': 89.1 },
+  { month: 'Mar', 'AJE-TDE': 97.2, 'AJE-PMA': 95.0, 'AJE-LFA': 92.8, 'AJE-GOA': 89.8 },
+  { month: 'Apr', 'AJE-TDE': 97.9, 'AJE-PMA': 95.5, 'AJE-LFA': 93.5, 'AJE-GOA': 90.4 },
+  { month: 'May', 'AJE-TDE': 98.3, 'AJE-PMA': 95.9, 'AJE-LFA': 94.1, 'AJE-GOA': 90.9 },
+  { month: 'Jun', 'AJE-TDE': 98.7, 'AJE-PMA': 96.2, 'AJE-LFA': 94.5, 'AJE-GOA': 91.3 },
+];
+
+export const trainingStatus = {
+  lastTraining: {
+    date: '2026-05-21',
+    time: '06:00 AM',
+    label: 'Today, 06:00 AM',
+  },
+  nextTraining: {
+    date: '2026-05-22',
+    time: '06:00 AM',
+    label: 'Tomorrow, 06:00 AM',
+  },
+  dataVolume: '2.4 TB',
+  epochs: 250,
+  loss: 0.0027,
+  lossChange: -0.0012,
+  lossChangeLabel: 'Down 0.0012 from last training',
+  status: 'Completed Successfully',
+  duration: '4 hours 32 min',
+};
+
+export const modelUpdates = [
+  { version: 'v2.3.1', date: '2026-05-21', description: 'Zero-day signature: High Frequency Current Injection pattern added', models: ['AJE-TDE', 'AJE-FAA'], type: 'Signature Update' },
+  { version: 'v2.3.0', date: '2026-05-18', description: 'Improved autoencoder architecture with attention mechanism', models: ['AJE-TDE'], type: 'Architecture Update' },
+  { version: 'v2.2.9', date: '2026-05-14', description: 'Random Forest retrained with 15,000 new labeled samples', models: ['AJE-PMA'], type: 'Retraining' },
+  { version: 'v2.2.8', date: '2026-05-10', description: 'LSTM model updated with seasonal adjustment for summer load', models: ['AJE-LFA'], type: 'Seasonal Update' },
+  { version: 'v2.2.7', date: '2026-05-06', description: 'Grid optimization constraints updated for new feeder topology', models: ['AJE-GOA'], type: 'Config Update' },
+  { version: 'v2.2.6', date: '2026-05-02', description: 'Satellite image model fine-tuned for monsoon cloud cover', models: ['SAT-IA'], type: 'Fine-tuning' },
+];
