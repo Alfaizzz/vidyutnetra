@@ -16,13 +16,13 @@ export default function TopBar({ navTabs = defaultNavTabs }) {
   const location = useLocation();
 
   return (
-    <header className="fixed top-0 left-0 right-0 h-[72px] bg-white border-b border-gray-200 flex items-center justify-between px-4 lg:px-6 z-50 gap-3">
-      {/* LEFT: Logo lockup */}
+    <header className="fixed top-0 left-0 right-0 h-[56px] bg-white border-b border-gray-200 flex items-center justify-between px-4 lg:px-6 z-50 gap-3">
+      {/* LEFT: Logo */}
       <div className="flex items-center flex-shrink-0 min-w-0">
         <img
           src={vidyutnetraLockup}
           alt="Jistoka VidyutNetra"
-          className="h-17 w-auto object-contain"
+          className="h-12 w-auto object-contain"
         />
       </div>
 
@@ -36,12 +36,12 @@ export default function TopBar({ navTabs = defaultNavTabs }) {
             <NavLink
               key={tab.path}
               to={tab.path}
-              className={`flex flex-col items-center gap-0.5 px-3 lg:px-4 py-1.5 rounded-t-lg relative text-xs transition-colors flex-shrink-0 ${
+              className={`flex flex-col items-center gap-0.5 px-3 lg:px-4 py-1 rounded-t-lg relative text-xs transition-colors flex-shrink-0 ${
                 isActive ? 'text-[#1565c0]' : 'text-gray-500 hover:text-gray-700'
               }`}
             >
-              <Icon size={18} />
-              <span className="text-[11px] font-medium whitespace-nowrap">
+              <Icon size={16} />
+              <span className="text-[10px] font-medium whitespace-nowrap">
                 {tab.label}
               </span>
               {isActive && (
@@ -52,12 +52,12 @@ export default function TopBar({ navTabs = defaultNavTabs }) {
         })}
       </nav>
 
-      {/* RIGHT: Jistoka logo lockup */}
+      {/* RIGHT: Jistoka Logo */}
       <div className="flex items-center flex-shrink-0">
         <img
           src={jistokaLockup}
-          alt="Jistoka - Your Partner In Digital Journey"
-          className="h-40 w-auto object-contain scale-125 origin-right"
+          alt="Jistoka"
+          className="h-40 w-auto object-contain"
         />
       </div>
     </header>

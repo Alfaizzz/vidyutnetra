@@ -15,7 +15,7 @@ export default function BottomActionBar({ actions = [] }) {
   if (!actions.length) return null;
 
   return (
-    <div className="flex flex-wrap gap-3 px-1 pt-2 pb-4">
+    <div className="sticky bottom-0 bg-white border-t border-gray-200 px-4 py-1 flex justify-center gap-3 z-40">
       {actions.map((action, idx) => {
         const Icon = action.icon;
         const style = variantStyles[action.variant] || variantStyles.primary;
@@ -25,15 +25,13 @@ export default function BottomActionBar({ actions = [] }) {
           <button
             key={idx}
             onClick={action.onClick}
-            className={`${style} ${isOutline ? '' : 'text-white'} rounded-lg px-5 py-2.5 flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer whitespace-nowrap flex-shrink-0`}
+            className={`${style} ${isOutline ? '' : 'text-white'} 
+                       rounded-lg px-6 py-2 flex items-center justify-center gap-2 
+                       shadow-sm transition-colors cursor-pointer whitespace-nowrap 
+                       flex-1 max-w-[220px] min-w-[160px]`}   // Wider + limited max width
           >
-            {Icon && <Icon size={18} className="flex-shrink-0" />}
-            <div className="flex flex-col items-start leading-tight">
-              <span className="text-sm font-semibold">{action.label}</span>
-              {action.subtitle && (
-                <span className="text-[10px] opacity-80">{action.subtitle}</span>
-              )}
-            </div>
+            {Icon && <Icon size={17} className="flex-shrink-0" />}
+            <span className="text-sm font-semibold">{action.label}</span>
           </button>
         );
       })}

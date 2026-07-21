@@ -228,55 +228,29 @@ export default function Dashboard() {
       actionButtons={actionButtons}
     >
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 mb-2">
         {kpiCards.map((card, idx) => {
           const CardIcon = card.Icon;
           return (
             <div
               key={idx}
-              className="kpi-card bg-white rounded-xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-all"
+              className="bg-white rounded-xl p-1 shadow-sm border border-gray-200 hover:shadow-md transition-all"
             >
-              <div className="flex items-center justify-between mb-3">
-                <div
-                  className={`w-10 h-10 rounded-full ${card.iconBg} flex items-center justify-center`}
-                >
-                  <CardIcon size={20} className={card.iconColor} />
+              <div className="flex items-center justify-between mb-1">
+                <div className={`w-4 h-4 rounded-full ${card.iconBg} flex items-center justify-center`}>
+                  <CardIcon size={18} className={card.iconColor} />
                 </div>
-                <span className="text-[10px] text-gray-400 uppercase tracking-wider text-right">
+                <span className="text-[10px] font-medium text-gray-500 uppercase tracking-widest">
                   {card.label}
                 </span>
               </div>
-              <p className="text-3xl font-bold text-gray-900 mb-1">
-                {card.value}
-              </p>
-              <div className="flex items-center gap-1.5 text-xs flex-wrap">
-                {card.changeDir === "up" && (
-                  <>
-                    <TrendingUp size={14} className="text-green-600" />
-                    <span className="text-green-600 font-medium">
-                      {card.change}
-                    </span>
-                  </>
-                )}
-                {card.changeDir === "down" && (
-                  <>
-                    <TrendingDown size={14} className="text-red-500" />
-                    <span className="text-red-500 font-medium">
-                      {card.change}
-                    </span>
-                  </>
-                )}
-                {card.changeDir === "neutral" && (
-                  <>
-                    <CheckCircle size={14} className="text-green-600" />
-                    <span className="text-green-600 font-medium">
-                      {card.change}
-                    </span>
-                  </>
-                )}
-                {card.changeNote && (
-                  <span className="text-gray-400">{card.changeNote}</span>
-                )}
+              <p className="text-2xl font-bold text-gray-900 mb-1">{card.value}</p>
+              <div className="flex items-center gap-1 text-xs">
+                {card.changeDir === "up" && <TrendingUp size={13} className="text-green-600" />}
+                {card.changeDir === "down" && <TrendingDown size={13} className="text-red-500" />}
+                {card.changeDir === "neutral" && <CheckCircle size={13} className="text-green-600" />}
+                <span className="font-medium text-gray-700">{card.change}</span>
+                {card.changeNote && <span className="text-gray-500 text-[10px]">({card.changeNote})</span>}
               </div>
             </div>
           );
@@ -284,30 +258,24 @@ export default function Dashboard() {
       </div>
 
       {/* Middle Row: Live Grid Map + Theft Trend */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-1 mb-3">
         {/* Live Grid Map */}
         <div className="bg-[#111c3d] rounded-xl border border-gray-700/30 overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-700/30">
+          <div className="flex items-center justify-between px-4 py-2.5 border-b border-gray-700/30">
             <h3 className="text-sm font-semibold text-white flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               LIVE GRID MAP
             </h3>
-            <div className="flex items-center gap-2">
-              <button className="text-gray-400 hover:text-white cursor-pointer">
-                <Layers size={16} />
-              </button>
-              <button className="text-gray-400 hover:text-white cursor-pointer">
-                <Expand size={16} />
-              </button>
-              <button className="text-gray-400 hover:text-white cursor-pointer">
-                <MoreHorizontal size={16} />
-              </button>
+            <div className="flex items-center gap-1">
+              <Layers size={16} className="text-gray-400" />
+              <Expand size={16} className="text-gray-400" />
+              <MoreHorizontal size={16} className="text-gray-400" />
             </div>
           </div>
 
           {/* Map Placeholder */}
-          <div className="relative h-[260px] bg-[#0b1726] rounded-b-xl overflow-hidden">
+          <div className="relative h-[195px] bg-[#0b1726] rounded-b-xl overflow-hidden">
             {/* subtle "roads" grid (curved-looking via path) */}
             <svg
               className="absolute inset-0 w-full h-full"
@@ -549,9 +517,9 @@ export default function Dashboard() {
           </div>
 
           {/* Footer */}
-          <div className="px-4 py-2.5 border-t border-gray-700/30 flex items-center justify-between">
+          <div className="px-4 py-2 text-xs border-t border-gray-700/30 flex items-center justify-between">
             <div className="flex items-center gap-4 text-xs">
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-red-500" />
                 <span className="text-gray-300">
                   Active Theft:{" "}
@@ -574,20 +542,13 @@ export default function Dashboard() {
 
         {/* Theft Trend Chart */}
         <div className="bg-[#111c3d] rounded-xl border border-gray-700/30 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-700/30">
+          <div className="flex items-center justify-between px-4 py-2.5 border-b border-gray-700/30">
             <h3 className="text-sm font-semibold text-white">THEFT TREND</h3>
-            <div className="flex items-center gap-1 bg-[#1a2744] rounded-lg px-3 py-1.5 text-xs text-gray-300 cursor-pointer border border-gray-600/30">
-              This Year
-              <ChevronDown size={14} className="text-gray-400" />
-            </div>
+            <div className="text-xs bg-[#ffffff] px-3 py-1 rounded">This Year</div>
           </div>
-
-          <div className="p-4">
-            <ResponsiveContainer width="100%" height={240}>
-              <AreaChart
-                data={theftTrendData}
-                margin={{ top: 5, right: 10, left: -10, bottom: 0 }}
-              >
+          <div className="p-3">
+            <ResponsiveContainer width="100%" height={175}> {/* Shorter chart */}
+              <AreaChart data={theftTrendData} margin={{ top: 5, right: 10, left: -10, bottom: 0 }}>
                 <defs>
                   <linearGradient
                     id="theftGradient"
@@ -637,7 +598,7 @@ export default function Dashboard() {
               </AreaChart>
             </ResponsiveContainer>
 
-            <div className="flex items-center gap-2 mt-3 text-xs">
+            <div className="flex items-center gap-1.5 mt-2 text-xs">
               <ArrowUpRight size={14} className="text-red-400" />
               <span className="text-red-400 font-medium">67% increase</span>
               <span className="text-gray-400">
@@ -649,11 +610,11 @@ export default function Dashboard() {
       </div>
 
       {/* Bottom Row: Recent Alerts + System Status */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
         {/* Recent Alerts */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-            <h3 className="text-sm font-bold text-gray-800">RECENT ALERTS</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-2 border-b border-gray-100">
+            <h3 className="text-sm font-bold text-gray-900">RECENT ALERTS</h3>
             <Link
               to="/alerts"
               className="text-xs text-blue-600 hover:text-blue-700 font-medium"
@@ -662,14 +623,14 @@ export default function Dashboard() {
             </Link>
           </div>
 
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y text-sm divide-gray-100">
             {recentAlerts.map((alert, idx) => (
               <div
                 key={idx}
-                className="px-4 py-3 flex items-start gap-3 hover:bg-gray-50 transition-colors"
+                className="px-2 py-1 flex items-start gap-2 hover:bg-gray-50 transition-colors"
               >
                 <div
-                  className={`mt-1 w-2 h-2 rounded-full flex-shrink-0 ${
+                  className={`mt-1.5 w-2 h-2 rounded-full flex-shrink-0 ${
                     alert.color === "red" ? "bg-red-500" : "bg-orange-500"
                   }`}
                 />
@@ -703,26 +664,28 @@ export default function Dashboard() {
 
         {/* System Status */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-  <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-    <h3 className="text-sm font-bold text-gray-800">SYSTEM STATUS</h3>
-    <span className="text-[10px] text-green-600 flex items-center gap-1 font-medium">
-      <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-      All Systems Operational
-    </span>
-  </div>
+          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
+            <h3 className="text-sm font-bold text-gray-800">SYSTEM STATUS</h3>
+            <span className="text-[10px] text-green-600 flex items-center gap-1 font-medium">
+              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+              All Systems Operational
+            </span>
+          </div>
 
-  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 p-4">
-  {systemStatusItems.map((item, idx) => (
-    <div key={idx} className="flex items-center">
-      <p className="text-xs text-gray-500 w-32 shrink-0">{item.label}:</p>
-      <p className="text-xs font-semibold text-green-600 flex items-center gap-1.5">
-        <span className="w-2 h-2 rounded-full bg-green-500" />
-        {item.status}
-      </p>
-    </div>
-  ))}
-</div>
-</div>
+          <div className="p-3 grid grid-cols-1 sm:grid-cols-2 gap-y-2 text-sm">
+            {systemStatusItems.map((item, idx) => (
+              <div key={idx} className="flex items-center">
+                <p className="text-xs text-gray-700 w-32 shrink-0">
+                  {item.label}:
+                </p>
+                <p className="text-xs font-semibold text-green-600 flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-green-500" />
+                  {item.status}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </DashboardLayout>
   );

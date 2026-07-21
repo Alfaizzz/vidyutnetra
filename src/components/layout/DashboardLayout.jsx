@@ -38,7 +38,7 @@ export default function DashboardLayout({
 
       {/* Main Content Area */}
       <main
-        className="pt-[72px] transition-all duration-300 min-w-0"
+        className="pt-[60px] transition-all duration-300 min-w-0"
         style={{ marginLeft: `${sidebarWidth}px` }}
       >
         {/* Page Header */}
@@ -58,7 +58,7 @@ export default function DashboardLayout({
         )}
 
         {/* Page Content */}
-        <div className="dashboard-content p-3 lg:p-4 xl:p-5 min-w-0">{children}</div>
+        <div className="dashboard-content p-1 lg:p-4 min-w-0 pt-1 pb-3">{children}</div>
 
         {/* Bottom Action Buttons */}
         {actionButtons.length > 0 && (
