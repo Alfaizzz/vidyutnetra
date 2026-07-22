@@ -39,7 +39,7 @@ export default function DashboardLayout({
       {/* Main Content Area */}
       <main
         className="pt-[60px] transition-all duration-300 min-w-0"
-        style={{ marginLeft: `${sidebarWidth}px` }}
+        style={{ marginLeft: `${sidebarWidth}px`, width: `calc(100% - ${sidebarWidth}px)` }}
       >
         {/* Page Header */}
         {pageTitle && (

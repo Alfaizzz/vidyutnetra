@@ -228,29 +228,44 @@ export default function Dashboard() {
       actionButtons={actionButtons}
     >
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 mb-2">
+      {/* KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-3">
         {kpiCards.map((card, idx) => {
           const CardIcon = card.Icon;
           return (
             <div
               key={idx}
-              className="bg-white rounded-xl p-1 shadow-sm border border-gray-200 hover:shadow-md transition-all"
+              className="bg-white rounded-xl p-4 shadow-sm border border-gray-200 hover:shadow-md transition-all"
             >
-              <div className="flex items-center justify-between mb-1">
-                <div className={`w-4 h-4 rounded-full ${card.iconBg} flex items-center justify-center`}>
+              <div className="flex items-center justify-between mb-2">
+                <div
+                  className={`w-10 h-10 rounded-full ${card.iconBg} flex items-center justify-center shrink-0`}
+                >
                   <CardIcon size={18} className={card.iconColor} />
                 </div>
-                <span className="text-[10px] font-medium text-gray-500 uppercase tracking-widest">
+                <span className="text-[10px] font-medium text-gray-500 uppercase tracking-widest text-right">
                   {card.label}
                 </span>
               </div>
-              <p className="text-2xl font-bold text-gray-900 mb-1">{card.value}</p>
+              <p className="text-2xl font-bold text-gray-900 mb-1">
+                {card.value}
+              </p>
               <div className="flex items-center gap-1 text-xs">
-                {card.changeDir === "up" && <TrendingUp size={13} className="text-green-600" />}
-                {card.changeDir === "down" && <TrendingDown size={13} className="text-red-500" />}
-                {card.changeDir === "neutral" && <CheckCircle size={13} className="text-green-600" />}
+                {card.changeDir === "up" && (
+                  <TrendingUp size={13} className="text-green-600" />
+                )}
+                {card.changeDir === "down" && (
+                  <TrendingDown size={13} className="text-red-500" />
+                )}
+                {card.changeDir === "neutral" && (
+                  <CheckCircle size={13} className="text-green-600" />
+                )}
                 <span className="font-medium text-gray-700">{card.change}</span>
-                {card.changeNote && <span className="text-gray-500 text-[10px]">({card.changeNote})</span>}
+                {card.changeNote && (
+                  <span className="text-gray-500 text-[10px]">
+                    ({card.changeNote})
+                  </span>
+                )}
               </div>
             </div>
           );
@@ -544,11 +559,18 @@ export default function Dashboard() {
         <div className="bg-[#111c3d] rounded-xl border border-gray-700/30 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-2.5 border-b border-gray-700/30">
             <h3 className="text-sm font-semibold text-white">THEFT TREND</h3>
-            <div className="text-xs bg-[#ffffff] px-3 py-1 rounded">This Year</div>
+            <div className="text-xs bg-[#ffffff] px-3 py-1 rounded">
+              This Year
+            </div>
           </div>
           <div className="p-3">
-            <ResponsiveContainer width="100%" height={175}> {/* Shorter chart */}
-              <AreaChart data={theftTrendData} margin={{ top: 5, right: 10, left: -10, bottom: 0 }}>
+            <ResponsiveContainer width="100%" height={175}>
+              {" "}
+              {/* Shorter chart */}
+              <AreaChart
+                data={theftTrendData}
+                margin={{ top: 5, right: 10, left: -10, bottom: 0 }}
+              >
                 <defs>
                   <linearGradient
                     id="theftGradient"

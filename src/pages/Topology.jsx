@@ -385,14 +385,13 @@ export default function Topology() {
           {/* Bottom stats */}
           <div className="border-t border-gray-100 px-5 py-4">
             <div className="flex flex-wrap items-center gap-6 text-sm">
-              <div className="flex items-center gap-3 whitespace-nowrap">
+              <div className="flex items-center gap-3 flex-wrap">
                 {/* Total Energy IN */}
                 <div className="flex items-center gap-2">
                   <span className="text-gray-500">Total Energy IN:</span>
                   <span className="text-green-600 font-bold">45.2 kW</span>
                 </div>
 
-                {/* Divider 1 */}
                 <div className="w-px h-4 bg-gray-200 shrink-0" />
 
                 {/* Total Energy OUT */}
@@ -401,19 +400,25 @@ export default function Topology() {
                   <span className="text-blue-600 font-bold">26.1 kW</span>
                 </div>
 
-                {/* Divider 2 */}
                 <div className="w-px h-4 bg-gray-200 shrink-0" />
 
-                {/* Deviation */}
-                <div className="flex items-center gap-2">
-                  <span className="text-gray-500">Deviation:</span>
-                  <span className="text-red-600 font-bold">
-                    19.1 kW (42.2%)
-                  </span>
-                  <AlertTriangle size={14} className="text-red-500 shrink-0" />
-                  <span className="text-red-600 text-xs font-semibold bg-red-50 px-2 py-0.5 rounded shrink-0">
-                    Theft Suspected
-                  </span>
+                {/* Deviation — now stacks its badge underneath */}
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-gray-500">Deviation:</span>
+                    <span className="text-red-600 font-bold">
+                      19.1 kW (42.2%)
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <AlertTriangle
+                      size={14}
+                      className="text-red-500 shrink-0"
+                    />
+                    <span className="text-red-600 text-xs font-semibold bg-red-50 px-2 py-0.5 rounded shrink-0">
+                      Theft Suspected
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
